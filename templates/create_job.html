@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container-fluid px-0">
+
+  <!-- Page Header -->
+  <div class="d-flex justify-content-between align-items-center mt-3 mb-4">
+    <h2 class="fw-bold mb-0">
+      <i class="bi bi-plus-square-fill me-2"></i> {{ _('Create Job') }}
+    </h2>
+    <a href="{{ url_for('index') }}" class="btn btn-outline-secondary btn-sm">
+      <i class="bi bi-arrow-left"></i> {{ _('Back to Jobs') }}
+    </a>
+  </div>
+
+  <!-- Form Card -->
+  <form method="post" class="card shadow-sm border-0 p-4">
+    <div class="row g-3">
+
+      <!-- Title -->
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Title</label>
+        <input name="title" class="form-control" placeholder="Enter job title" required>
+      </div>
+
+      <!-- Client -->
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Client</label>
+        <input name="client" class="form-control" placeholder="Enter client name">
+      </div>
+
+      <!-- Description -->
+      <div class="col-12">
+        <label class="form-label fw-semibold">Description</label>
+        <textarea name="description" class="form-control" rows="3" placeholder="Add job details..."></textarea>
+      </div>
+
+      <!-- Pay Rate -->
+      <div class="col-md-4">
+        <label class="form-label fw-semibold">Pay Rate</label>
+        <div class="input-group">
+          <span class="input-group-text">$</span>
+          <input name="pay_rate" class="form-control" type="number" step="0.01" placeholder="e.g. 50.00">
+        </div>
+      </div>
+
+      <!-- Date -->
+      <div class="col-md-4">
+        <label class="form-label fw-semibold">{{ _('Date') }}</label>
+        <input name="date" class="form-control" type="date" required>
+      </div>
+
+      <!-- Cleaner -->
+      <div class="col-md-4">
+        <label class="form-label fw-semibold">Cleaner (optional)</label>
+        <select name="cleaner_id" class="form-select">
+          <option value="">Unassigned</option>
+          {% for c in cleaners %}
+            <option value="{{ c['id'] }}">{{ c['name'] }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+    </div>
+
+    <!-- Actions -->
+    <div class="mt-4 d-flex gap-2">
+      <button class="btn btn-primary">
+        <i class="bi bi-save-fill me-1"></i> {{ _('Save') }}
+      </button>
+      <a class="btn btn-secondary" href="{{ url_for('index') }}">
+        <i class="bi bi-x-circle-fill me-1"></i> {{ _('Cancel') }}
+      </a>
+    </div>
+  </form>
+
+</div>
+
+{% endblock %}
+

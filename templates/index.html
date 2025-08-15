@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container-fluid mt-4">
+
+  <!-- Page Title -->
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+    <h1 class="fw-bold mb-2">Dashboard</h1>
+  </div>
+
+  <!-- Filter Card -->
+  <div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+      <form method="get" action="{{ url_for('report') }}" class="row g-3 align-items-end">
+        <div class="col-sm-6 col-md-3">
+          <label for="start_date" class="form-label fw-semibold">Start Date</label>
+          <input type="date" class="form-control" id="start_date" name="start_date" value="{{ filter_start or '' }}">
+        </div>
+        <div class="col-sm-6 col-md-3">
+          <label for="end_date" class="form-label fw-semibold">End Date</label>
+          <input type="date" class="form-control" id="end_date" name="end_date" value="{{ filter_end or '' }}">
+        </div>
+        <div class="col-sm-6 col-md-3">
+          <label for="cleaner_id" class="form-label fw-semibold">{{ _('Cleaner') }}</label>
+          <select class="form-select" name="cleaner_id">
+            <option value="all">All</option>
+            {% for c in cleaners %}
+              <option value="{{ c['id'] }}" {% if filter_cleaner==c['id'] %}selected{% endif %}>{{ c['name'] }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-sm-6 col-md-3 d-grid">
+          <button type="submit" class="btn btn-primary btn-lg">
+            <i class="bi bi-funnel-fill me-1"></i> Filter
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Totals -->
+  <div class="alert alert-info shadow-sm d-flex justify-content-between align-items-center flex-wrap mb-4">
+    <span><strong>Total Jobs:</strong> {{ total_jobs }}</span>
+    <span><strong>Total Pay:</strong> {{ total_pay|currency }}</span>
+  </div>
+
+  <!-- Jobs Header -->
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+    <h2 class="fw-semibold mb-2">{{ _('Jobs') }}</h2>
+    <div class="d-flex gap-2">
+      <a href="{{ url_for('add_job') }}" class="btn btn-success">
+        <i class="bi bi-plus-lg"></i> Add Bulk Jobs
+      </a>
+      <a href="{{ url_for('add_cleaner') }}" class="btn btn-outline-primary">
+        <i class="bi bi-person-plus-fill"></i> {{ _('Add Cleaner') }}
+      </a>
+    </div>
+  </div>
+
+  <!-- Jobs Table -->
+  <div class="card shadow-sm border-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>{{ _('Date') }}</th>
+            <th>Title</th>
+            <th>Client</th>
+            <th>Description</th>
+            <th>{{ _('Cleaner') }}</th>
+            <th>Pay Rate</th>
+            <th>{{ _('Actions') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for j in jobs %}
+          <tr>
+            <td>{{ j['date'] }}</td>
+            <td class="fw-semibold">{{ j['title'] }}</td>
+            <td>{{ j['client'] }}</td>
+            <td class="text-muted small">{{ j['description'] }}</td>
+            <td>
+              {% if j['cleaner_name'] %}
+                <span class="badge bg-primary">{{ j['cleaner_name'] }}</span>
+              {% else %}
+                <span class="badge bg-secondary">Unassigned</span>
+              {% endif %}
+            </td>
+            <td class="fw-semibold text-success">{{ j['pay_rate']|currency }}</td>
+            <td>
+              <form action="{{ url_for('delete_job', job_id=j['id']) }}" method="POST" class="d-inline">
+                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete this job?');">
+                  <i class="bi bi-trash-fill"></i> {{ _('Delete') }}
+                </button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}
+
